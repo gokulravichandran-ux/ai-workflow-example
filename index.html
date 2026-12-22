@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC-90415 workflow</title>
+<meta name="claude:search" content="A workflow map, with a general process tab, of how an AI agent and people take one software ticket from Jira to a released pull request. A summary tab shows six phase cards; a flow tab shows each phase as a row of simple step boxes on a dotted canvas, and clicking a box opens a side drawer with who does it, what it uses, what it takes in and hands on. Clean grey and white process-map style with IBM Plex type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f7,#12161b);--card:light-dark(#fff,#1a2027);--ink:light-dark(#141a21,#e8edf2);--mute:light-dark(#5b6670,#9aa6b2);--line:light-dark(#d5dbe1,#2c353f);--green:light-dark(#4e9a7f,#5fb895);--gband:light-dark(#dcf1e9,#183129);--bband:light-dark(#e6eefa,#1a2638);--blue:light-dark(#2f5bd3,#7ea2ff);--ai:light-dark(#e8effb,#1d2a40);--aiB:light-dark(#2f5bd3,#7ea2ff);--ps:light-dark(#fdf3e3,#33281a);--psB:light-dark(#b9770e,#e3a548);--tm:light-dark(#eef0f2,#232a31);--tmB:light-dark(#7b8792,#8d99a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.06em;color:var(--mute)}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.2}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--card);border-bottom:1px solid var(--line);padding:24px 0 16px}
+.top h1{font-size:clamp(24px,3vw,30px);margin:8px 0 8px}
+.top p{margin:0;color:var(--mute);max-width:62ch}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px;width:max-content;max-width:100%;margin:18px 0 0 auto}
+.tabs button{border:0;background:none;padding:8px 16px;border-radius:7px;min-height:40px;color:var(--mute);font-weight:500}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #0002}
+.cnt{font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--line);border-radius:6px;padding:1px 6px;margin-left:6px}
+</style>
+<header class="top"><div class="w">
+  <div class="mono">TICKET SC-90415 · AI DEV LIFECYCLE</div>
+  <h1>From Jira ticket to released feature</h1>
+  <p>How a Claude agent and the team take one LoyalCare ticket from request to pull request. Select any phase or step to see its details.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-v="summary">Summary</button>
+    <button role="tab" data-v="process">Process</button>
+    <button role="tab" data-v="flow">Flow: SC-90415</button>
+  </div>
+</div></header>
+
+<style>
+.view{display:none;padding:24px 0 48px}.view.on{display:block}
+.lead{font-size:clamp(20px,2.4vw,24px);font-weight:500;margin:10px 0 26px;max-width:46ch}
+.lead b{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:10px;padding:16px 18px;text-align:left;min-height:130px}
+.pc:hover{border-color:var(--blue);border-top-color:var(--green)}
+.pc h3{font-size:18px;margin:6px 0 12px}
+.pc p{margin:2px 0;color:var(--mute);font-size:15px}.pc p b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin:16px 0 0;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1.5px solid}
+.next{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.next p{margin:4px 0 0;max-width:60ch}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:10px 18px;min-height:44px;font-weight:500}
+</style>
+<main>
+<section class="view w" id="v-summary">
+  <div class="mono">SUMMARY</div>
+  <p class="lead">One ticket runs through <b>6 phases</b> and <b>26 steps</b>. The AI drafts <b>18</b> of them; people approve at <b>5 checkpoints</b>, and the team's usual review and release stay the same.</p>
+  <div class="mono" style="margin-bottom:12px">THE JOURNEY AT A GLANCE</div>
+  <div class="cards" id="cards"></div>
+  <div class="legend"><span><i style="background:var(--ai);border-color:var(--aiB)"></i>AI agent drafts</span><span><i style="background:var(--ps);border-color:var(--psB)"></i>Person approves or sends back</span><span><i style="background:var(--tm);border-color:var(--tmB)"></i>Team's usual process</span></div>
+  <div class="next"><div><div class="mono">HOW TO READ IT</div><p>Open the flow and click any box. The panel shows who does the step, what it takes from the step before, what it does, and what it hands on.</p></div><button class="btn" data-go="flow">Open the flow</button></div>
+</section>
+
+<style>
+.strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 28px}
+.strip a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;font-size:15px}
+.strip a.ai{background:var(--ai);border-color:var(--aiB)}.strip a.ps{background:var(--ps);border-color:var(--psB)}.strip a.tm{background:var(--tm);border-color:var(--tmB)}
+.strip span.to{color:var(--tmB)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.stg{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--tmB);border-radius:0 10px 10px 0;padding:16px 18px;margin-bottom:12px;scroll-margin-top:16px}
+.stg.ai{border-left-color:var(--aiB)}.stg.ps{border-left-color:var(--psB)}
+.stg h3{font-size:19px;margin:4px 0 4px}
+.stg>p{margin:0 0 12px;color:var(--mute)}
+.gk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;font-size:15px}
+@media(max-width:600px){.gk{grid-template-columns:minmax(0,1fr)}}
+.gk div b{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--mute);margin-bottom:2px}
+.gk ul{margin:0;padding-left:18px}
+.gate2{margin-top:12px;background:var(--ps);border:1px solid var(--psB);border-radius:8px;padding:10px 12px;font-size:15px}
+.loop{margin:4px 0 14px 18px;font-size:14px;color:var(--mute)}
+.side{position:sticky;top:16px;display:grid;gap:12px}
+@media(max-width:900px){.side{position:static}}
+.box2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.box2 h3{font-size:16px;margin:6px 0 8px}
+.box2 ul{margin:0;padding-left:18px;font-size:15px}.box2 li{margin:4px 0}
+</style>
+<section class="view w" id="v-process">
+  <div class="mono">PROCESS · APPLIES TO EVERY FEATURE</div>
+  <p class="lead">Every feature follows the same path: <b>a ready ticket</b> goes in, the AI drafts each stage, <b>a person signs off at five checkpoints</b>, and the team's review and release take it live.</p>
+  <nav class="strip" id="strip" aria-label="Process stages"></nav>
+  <div class="pgrid">
+    <div id="stages"></div>
+    <aside class="side">
+      <div class="box2"><div class="mono">WHAT CHANGES PER FEATURE</div><h3>Only the inputs</h3><ul><li>The ticket and its acceptance criteria</li><li>The customers' notes behind it</li><li>The part of the codebase it touches</li><li>Any API contract it depends on</li></ul></div>
+      <div class="box2"><div class="mono">WHAT NEVER CHANGES</div><h3>The rules</h3><ul><li>Nothing moves on without the checkpoint owner's yes</li><li>Test baseline recorded before any change</li><li>Every acceptance criterion traced to a screen, code and a test</li><li>Design built from the design system</li><li>Diff shown before pushing; nobody merges their own PR</li><li>Peer review, QA, customer testing and release stay as they are</li></ul></div>
+      <div class="box2"><div class="mono">IF A CHECKPOINT SAYS NO</div><h3>It goes back one stage</h3><ul><li>The reviewer writes what's wrong</li><li>The AI redoes that stage with the note</li><li>It comes back to the same checkpoint</li></ul></div>
+      <div class="box2"><div class="mono">SEE IT APPLIED</div><h3>Ticket SC-90415</h3><p style="margin:0 0 10px;font-size:15px;color:var(--mute)">The Flow tab walks one real ticket through these stages, step by step.</p><button class="btn" data-go="flow">Open the example</button></div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.ptabs{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--card)}
+.ptabs button{flex:none;border:0;background:none;padding:12px 18px;min-height:44px;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap}
+.ptabs button b{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:8px}
+.ptabs button[aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue);font-weight:500}
+.ptabs button[aria-selected=true] b{background:var(--blue);color:#fff;border-color:var(--blue)}
+.band{background:var(--gband);border-bottom:1px solid var(--line);padding:14px 20px}
+.band h2{font-size:20px;margin-top:4px}
+.sband{background:var(--bband);border-bottom:1px solid var(--line);padding:12px 20px}
+.sband p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px solid var(--line);border-radius:5px;padding:2px 8px;background:var(--card)}
+.canvas{background-color:var(--bg);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:18px 18px;padding:40px 20px 56px;min-height:320px}
+.row{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;row-gap:28px}
+.sw{display:flex;align-items:center}
+.sb{width:210px;min-height:96px;text-align:left;border:1.5px solid;border-radius:10px;padding:10px 12px;position:relative;transition:box-shadow .15s}
+.sb .mono{font-size:12px;letter-spacing:.02em;display:block;margin-bottom:6px}
+.sb span:last-child{font-size:15px;line-height:1.35;display:block}
+.sb.ai{background:var(--ai);border-color:var(--aiB)}.sb.ps{background:var(--ps);border-color:var(--psB)}.sb.tm{background:var(--tm);border-color:var(--tmB)}
+.sb:hover{box-shadow:0 2px 10px #0002}
+.sb.sel{box-shadow:0 0 0 3px var(--blue)}
+.sb.sel::before{content:"SELECTED";position:absolute;top:-10px;left:10px;background:var(--blue);color:#fff;font:500 11px "IBM Plex Mono",monospace;padding:1px 6px;border-radius:4px}
+.arr{width:44px;height:2px;background:var(--tmB);position:relative;flex:none}
+.arr::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:8px solid var(--tmB);border-right:0}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.pnav button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;min-height:44px}
+.pnav button:disabled{opacity:.4;cursor:default}
+@media(max-width:560px){.sw{width:100%;flex-direction:column;align-items:stretch}.sb{width:100%}.arr{width:2px;height:24px;margin:0 auto}.arr::after{right:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top:8px solid var(--tmB);border-bottom:0}}
+</style>
+<section class="view" id="v-flow">
+  <div class="ptabs" role="tablist" id="ptabs"></div>
+  <div class="band"><div class="mono" id="pnum"></div><h2 id="pname"></h2></div>
+  <div class="sband"><b id="pwho"></b><p id="pdesc"></p></div>
+  <div class="chips" id="pchips"></div>
+  <div class="canvas"><div class="row" id="row"></div><div class="pnav"><button id="pprev">Previous phase</button><button id="pnext">Next phase</button></div></div>
+</section>
+
+<style>
+.list{display:grid;gap:12px;max-width:900px}
+.li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.li h3{font-size:17px;margin:6px 0 6px;font-weight:500}
+.li p{margin:0;color:var(--mute);font-size:15px}
+.li p b{color:var(--ink);font-weight:500}
+.who{display:inline-block;font-size:12px;font-weight:500;border-radius:999px;padding:2px 10px;border:1px solid var(--psB);background:var(--ps)}
+.stepl{font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px solid var(--blue);color:var(--blue);border-radius:4px;padding:0 6px;margin-left:6px;background:none}
+</style>
+</main>
+
+<style>
+.scrim{position:fixed;inset:0;background:#0003;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(520px,100%);background:var(--card);border-left:1px solid var(--line);box-shadow:-8px 0 24px #0002;transform:translateX(102%);transition:transform .22s;overflow-y:auto;z-index:5}
+.drawer.on{transform:none}
+.dh{padding:22px 22px 16px;border-bottom:1px solid var(--line);position:relative}
+.dh h2{font-size:22px;margin:8px 48px 10px 0}
+.x{position:absolute;top:16px;right:16px;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:18px}
+.pill{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-right:6px;background:var(--bg)}
+.pill.ai{background:var(--ai);border-color:var(--aiB)}.pill.ps{background:var(--ps);border-color:var(--psB)}.pill.tm{background:var(--tm);border-color:var(--tmB)}
+.db{padding:6px 22px 30px}
+.kv{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px 14px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.sec{padding:16px 0;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.sec ul{margin:8px 0 0;padding-left:18px}.sec li{margin:5px 0}
+.ex{background:var(--bg);border-radius:8px;padding:12px 14px;margin-top:8px;font-size:15px}
+.ex table{border-collapse:collapse;width:100%;font-size:14px}.ex td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+code{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.dnav{display:flex;justify-content:space-between;gap:10px;padding:14px 22px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--card)}
+.dnav button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;min-height:44px}
+.dnav button:disabled{opacity:.4;cursor:default}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#b5462f;margin-right:8px;vertical-align:1px}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt" tabindex="-1">
+  <div class="dh"><div class="mono" id="deb"></div><h2 id="dt"></h2><div id="dp"></div><button class="x" id="dx" aria-label="Close">×</button></div>
+  <div class="db" id="dbody"></div>
+  <div class="dnav"><button id="dprev">Previous step</button><button id="dnext">Next step</button></div>
+</aside>
+
+<script>
+{
+const WHO={ai:"AI agent",ps:"Person",tm:"Team"};
+const P=[
+ {n:"Gather the sources",who:"AI agent",d:"The agent reads everything it needs before forming any view. Nothing is decided yet.",sys:["Jira ticket","GitHub repo","Customer Success notes","API contract","Harness design system","README"]},
+ {n:"Understand and scope",who:"AI agent, then checkpoint 1",d:"The agent says what it thinks we're building and what's unclear. A person confirms the scope.",sys:["node --test","Jira ticket","PM","Tech lead"]},
+ {n:"Draft the design",who:"AI agent, then checkpoint 2",d:"The agent sketches the popup and list in every state. A person approves the experience.",sys:["Harness tokens","Figma or Claude Design","Preview"]},
+ {n:"Plan the build",who:"AI agent, then checkpoint 3",d:"The agent writes the to-do list by file and function. The tech lead approves the approach.",sys:["Codebase","API contract","Ticket's technical approach"]},
+ {n:"Build and test",who:"AI agent, then checkpoint 4",d:"The agent writes the code and tests, compares results with the baseline and records the preview. A person checks it works.",sys:["Git branch","node --test","Preview","Screen recording"]},
+ {n:"Pull request and release",who:"AI agent, checkpoint 5, then the team",d:"The agent writes the PR. A person approves it. Then review, QA and release run exactly as today.",sys:["PR template","GitHub","QA","UAT","Release manager"]}
+];
+const S=[
+ {p:0,w:"ai",t:"Reads the Jira ticket",uses:["Jira ticket"],takes:"The ticket as signed off by Product and the tech lead",gives:"Requirements, 9 acceptance criteria, scope and approach",does:["Reads the problem: every course gets the same confirmation","Notes the 9 acceptance criteria as the definition of done","Notes what's out of scope: backend, send-time logic, editing templates","Notes the tech lead's rule: extend the existing flow, rename nothing"],ex:`<b>The ask in one line:</b> let training businesses write a different Purchase or Confirmed message per course, or per single session.`},
+ {p:0,w:"ai",t:"Reads the code and its history",uses:["GitHub repo"],takes:"The starter repo on the dev branch",gives:"How the existing per-service template flow works today",does:["Reads the two controllers and their templates","Reads the sample data and the fake backend","Reads the existing tests and their style","Reads the history: one commit on dev. In a real repo, also past PRs on these files"],ex:`<table><tr><td><code>petNotificationPreferences</code></td><td>The list of messages</td></tr><tr><td><code>serviceReminderPopup</code></td><td>The add-template popup</td></tr><tr><td><code>fixtures.js</code></td><td>3 courses, 5 sessions</td></tr></table>`},
+ {p:0,w:"ai",t:"Reads the customer notes",uses:["Customer Success notes"],takes:"Quotes from the two training businesses",gives:"Which real situations the design must handle",does:["Finds the everyday need: different instructions per course","Finds the one-off need: one session meets somewhere else","Links each need to a part of the ticket"],ex:`"Saturday morning Beginner meets at the park, not the facility." That one quote is why the popup needs <b>Specific sessions</b>.`},
+ {p:0,w:"ai",t:"Reads contracts and house rules",uses:["API contract","Harness design system","README"],takes:"The agreements the work must not break",gives:"Rules for the design, the data and the way of working",does:["API: what to send to save and delete; duplicates return error 409","Design: one primary button, inline errors that say how to fix, sentence case","Team: branch name, record the baseline first, never merge your own PR"]},
+ {p:1,w:"ai",t:"Runs the tests and records a baseline",uses:["node --test"],takes:"The untouched repo",gives:"A baseline to compare against later",does:["Runs every test before changing anything","Records which fail and why"],ex:`<b>8 pass, 2 fail.</b> Both failures are out-of-date tests, not bugs. They get reported separately, not quietly fixed.`},
+ {p:1,w:"ai",t:"Maps each criterion to the code",uses:["Jira ticket","GitHub repo"],takes:"The 9 criteria and the code map from phase 1",gives:"A table of criterion to function",does:["Finds the function each criterion touches","Flags criteria with no obvious home"],ex:`<table><tr><td>Criterion 2, label</td><td><code>addTemplateLabel</code></td></tr><tr><td>Criterion 5, duplicates</td><td><code>validate</code></td></tr><tr><td>Criterion 6, variables</td><td><code>templateVariables</code></td></tr></table>`},
+ {p:1,w:"ai",t:"Lists gaps and questions",uses:["All sources"],takes:"Everything read so far",gives:"A list of gaps, each question with a recommended answer and an owner",does:["Spots where the sources disagree or say nothing","Writes each question with a recommended answer","Sends product questions to the PM and technical ones to the tech lead"],ex:`<b>Examples:</b> the sample data has a training template the page never loads; a failed save shows the user nothing; one course has no sessions and the ticket doesn't say what to show.`},
+ {p:1,w:"ps",t:"Scope check",uses:["PM","Tech lead"],takes:"The scope brief: baseline, criteria map, gaps, questions",gives:"Confirmed scope and answered questions, or a note sending it back",does:["Is this the right problem?","Are the open questions answered or accepted?","Which repo issues are fixed now and which are logged for later?"]},
+ {p:2,w:"ai",t:"Drafts the popup and list",uses:["Harness design system"],takes:"The approved scope and answers",gives:"Screens for the popup and the saved-template list",does:["Training services as checkboxes","Apply to as radios: All sessions or Specific sessions","A session list showing only sessions of the chosen courses","Saved templates listed as Course or Course · Session"]},
+ {p:2,w:"ai",t:"Covers every state and keyboard use",uses:["Harness design system"],takes:"The draft screens",gives:"The screens in every state",does:["Empty: no templates yet","No sessions: a course with none","Duplicate: names the course and the fix","Save failed: inline error, typing kept","Keyboard: focus in the popup, Escape closes, focus goes back"],ex:`<b>Duplicate message:</b> "Puppy Training already has a template for all sessions. Delete it first, or choose Specific sessions."`},
+ {p:2,w:"ai",t:"Maps criteria to screens",uses:["Jira ticket"],takes:"The full design",gives:"A table showing where each criterion is handled",does:["Links each of the 9 criteria to a screen, a state or a rule"]},
+ {p:2,w:"ps",t:"Design check",uses:["Product","Design lead"],takes:"Screens, states and the criteria map",gives:"An approved design, or notes",does:["Is it easy to use?","Is it consistent with Harness?","Is every state covered?"]},
+ {p:3,w:"ai",t:"Lists changes by function",uses:["GitHub repo","API contract"],takes:"The approved design and the criteria map",gives:"A change list naming every function",does:["Extends existing functions; renames none","Adds one new function for the session list","Matches save and delete data to the API contract"],ex:`<table><tr><td><code>serviceOptions</code></td><td>Training courses for training messages</td></tr><tr><td><code>availableSessions</code></td><td>New: sessions of chosen courses</td></tr><tr><td><code>buildSavePayload</code></td><td>One row per session</td></tr></table>`},
+ {p:3,w:"ai",t:"Plans the tests",uses:["GitHub repo"],takes:"The change list",gives:"A list of tests to add, in the repo's own style",does:["At least one test per criterion","Tests for duplicates and failed saves","Checks that appointment messages don't change"]},
+ {p:3,w:"ps",t:"Plan check",uses:["Tech lead"],takes:"The change list and test plan",gives:"An approved plan, or notes",does:["Does it extend the existing flow?","No new libraries, nothing renamed?","Will these tests prove it?"]},
+ {p:4,w:"ai",t:"Creates the branch",uses:["Git"],takes:"The approved plan",gives:"A clean working branch",does:["Branches from dev as FE-90415-training-templates"]},
+ {p:4,w:"ai",t:"Writes the code",uses:["GitHub repo"],takes:"The plan",gives:"The changed controllers and templates",does:["Makes each change in the plan, in order","Keeps function names and controller arguments the same"]},
+ {p:4,w:"ai",t:"Writes the tests",uses:["node --test"],takes:"The test plan",gives:"New test file",does:["Runs the real code in a sandbox, like the existing tests"]},
+ {p:4,w:"ai",t:"Compares with the baseline",uses:["node --test"],takes:"Baseline from S5 and the new code",gives:"Before and after results, reported separately",does:["Runs every test","Shows what this change fixed or broke, apart from what was already broken"],ex:`Before: 8 pass, 2 fail. After: the same 8 pass, the same 2 fail and are explained, and every new test passes.`},
+ {p:4,w:"ai",t:"Records it working",uses:["Preview"],takes:"The working branch",gives:"Screenshots or a recording of 3 minutes or less",does:["Shows adding a course template and a session template","Shows the duplicate and error states"]},
+ {p:4,w:"ps",t:"Test check",uses:["Product builder"],takes:"Results and the recording",gives:"Confirmation it works, or notes",does:["Does it actually work?","Did anything else break?"]},
+ {p:5,w:"ai",t:"Writes the PR description",uses:["PR template"],takes:"Branch, results, recording, decisions",gives:"A PR description reviewers can trust",does:["Lists what changed, file by file","Traces all 9 criteria to where they're handled and tested","Lists decisions and open questions"]},
+ {p:5,w:"ps",t:"Ship check",uses:["Product builder"],takes:"The diff and the PR description",gives:"Approval to push and open the PR",does:["Is this ready for colleagues to review?","The diff is shown and approved before pushing"]},
+ {p:5,w:"tm",t:"Peer review",uses:["GitHub"],takes:"The open PR",gives:"An approved PR",does:["Another engineer reviews, as today","The author never merges their own PR"]},
+ {p:5,w:"tm",t:"QA and customer testing",uses:["QA","Customers"],takes:"The approved PR",gives:"A tested feature",does:["QA tests as today","The two training businesses can try it"]},
+ {p:5,w:"tm",t:"Release",uses:["UAT","Release manager"],takes:"The tested feature",gives:"The feature, live for customers",does:["Merged to dev, then UAT, then production","A release manager merges past dev"]}
+];
+const Q=[
+ {who:"PM",s:8,q:"Does a whole-course template block a template for one of its sessions?",a:"No. The session template is more specific, so only exact matches count as duplicates."},
+ {who:"PM",s:8,q:"Should past sessions appear in the Specific sessions list?",a:"No. Upcoming sessions only, sorted by start date."},
+ {who:"PM",s:7,q:"Session names already include the course name. Show just the session name in the list?",a:"Yes, to avoid \"Puppy Training · Puppy Training · Saturday AM\"."},
+ {who:"PM",s:8,q:"Ask for confirmation before deleting a template?",a:"Yes. Editing is out of scope, so a deleted template is gone."},
+ {who:"PM",s:10,q:"What should Specific sessions show for a course with no sessions?",a:"Say it has no sessions and suggest All sessions."},
+ {who:"Tech lead",s:8,q:"Add a duplicate (409) reply to the fake backend so the error can be shown and tested?",a:"Yes, in this PR."},
+ {who:"Tech lead",s:8,q:"Fix the two out-of-date tests in this PR?",a:"No. Report them, and fix them in a separate small PR."}
+];
+S.forEach((s,i)=>{s.id="S"+(i+1);s.i=i});
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PR=[
+ {k:"tm",n:"Ticket is ready",short:"Ready ticket",who:"PM, with the tech lead",d:"The work starts only when the ticket is complete enough for an agent to read without guessing.",in:["Customer request, usually via Customer Success","Product priority"],out:["A Jira ticket with the problem, acceptance criteria, out of scope, technical approach and linked customer notes"],done:"Product has signed off the scope and the tech lead has signed off the approach"},
+ {k:"ai",n:"Gather context",short:"Gather context",who:"AI agent",d:"The agent reads everything the ticket points to before it forms any view.",in:["The ticket","Linked customer notes","The code and its history","API contracts","Design system","Repo rules (CLAUDE.md, agent rules)"],out:["A picture of what exists today and what the ticket asks for"],done:"Every source the ticket links to has been read"},
+ {k:"ai",n:"Scope",short:"Scope",who:"AI agent drafts",d:"The agent writes back what it thinks we're building and everything that's unclear.",in:["Context from the stage before"],out:["Test baseline","Each acceptance criterion mapped to the code it touches","Gaps, each with a question, a recommended answer and an owner"],done:"Every criterion has a home in the code and every gap has a question",gate:{n:1,who:"Product builder, with the PM and tech lead for their questions",q:"Right problem? Questions answered? What's fixed now and what's logged for later?"}},
+ {k:"ai",n:"Design",short:"Design",who:"AI agent drafts",d:"The agent designs the experience from the design system, in every state.",in:["Approved scope and answers","Design system tokens and components","Existing screens to extend"],out:["Screens for every state: empty, loading, error, duplicate, success","Keyboard and accessibility behaviour","Each criterion mapped to a screen, state or rule"],done:"Every state and every criterion is shown",gate:{n:2,who:"Product builder (design lead), with Product",q:"Easy to use? Consistent with the design system? Every state covered?"}},
+ {k:"ai",n:"Plan",short:"Plan",who:"AI agent drafts",d:"The agent turns the design into a to-do list a reviewer can check in minutes.",in:["Approved design","The ticket's technical approach","The criteria-to-code map"],out:["Changes listed by file and function","Tests to add, at least one per criterion","Risks, and what won't be touched"],done:"Every change and test is named, and nothing breaks the agreed approach",gate:{n:3,who:"Tech lead",q:"Extends what exists? No new libraries or renames without a reason? Will these tests prove it?"}},
+ {k:"ai",n:"Build and test",short:"Build and test",who:"AI agent drafts",d:"The agent writes the code and tests on its own branch and proves it works.",in:["Approved plan","Test baseline"],out:["Branch named FE-<ticket>-<slug>","Code and tests in the repo's style","Test results before and after, reported separately","Screenshots or a short recording"],done:"New tests pass and nothing that passed before now fails",gate:{n:4,who:"Product builder",q:"Does it actually work, including errors and edge cases? Did anything else break?"}},
+ {k:"ai",n:"Pull request",short:"Pull request",who:"AI agent drafts",d:"The agent writes the cover note reviewers will read.",in:["Branch, test results, recording","Decisions and open questions"],out:["PR from the team template: what changed, criteria traced, how to test, decisions, what's deferred"],done:"A reviewer can check every criterion from the PR alone",gate:{n:5,who:"Product builder",q:"Ready for colleagues? The diff is shown and approved before pushing."}},
+ {k:"tm",n:"Review and testing",short:"Review and QA",who:"Team, as today",d:"Nothing new: the same safety checks as any other change.",in:["The open PR"],out:["An approved, tested change"],done:"Peer review approved, QA passed, customer testing done where needed"},
+ {k:"tm",n:"Release",short:"Release",who:"Release manager",d:"The change goes live in stages.",in:["The approved change"],out:["Feature live for customers","Ticket closed"],done:"Live in production after dev and UAT"},
+ {k:"ai",n:"Learn",short:"Learn",who:"Product builder, with the AI",d:"Review comments become rules, so the next feature needs fewer rounds. This stage is our recommendation; it isn't in LoyalCare's brief.",in:["Review comments and rework from this feature"],out:["Updated CLAUDE.md and agent rules"],done:"Each repeated review comment has become a checkable rule"}
+];
+$("strip").innerHTML=PR.map((x,i)=>`${i?'<span class="to" aria-hidden="true">→</span>':""}<a class="${x.gate?"ps":x.k}" href="#process" data-stg="${i}">${esc(x.short)}${x.gate?` <span class="mono" style="font-size:11px">✓${x.gate.n}</span>`:""}</a>`).join("");
+const L=a=>`<ul>${a.map(v=>`<li>${esc(v)}</li>`).join("")}</ul>`;
+$("stages").innerHTML=PR.map((x,i)=>`<article class="stg ${x.k}" id="stg-${i}"><div class="mono">STAGE ${i+1} · ${esc(x.who.toUpperCase())}</div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
+ <div class="gk"><div><b>TAKES IN</b>${L(x.in)}</div><div><b>PRODUCES</b>${L(x.out)}</div><div style="grid-column:1/-1"><b>DONE WHEN</b>${esc(x.done)}</div></div>
+ ${x.gate?`<div class="gate2"><b>Checkpoint ${x.gate.n} · ${esc(x.gate.who)}</b><br>${esc(x.gate.q)} Yes moves it on; no sends it back to this stage with a note.</div>`:""}</article>`).join("");
+document.addEventListener("click",e=>{const a=e.target.closest("[data-stg]");if(!a)return;e.preventDefault();document.getElementById("stg-"+a.dataset.stg).scrollIntoView({behavior:"smooth",block:"start"})});
+
+let ph=0,cur=-1,lastFocus=null;
+
+$("cards").innerHTML=P.map((p,i)=>{const st=S.filter(s=>s.p===i);const ai=st.filter(s=>s.w==="ai").length,ps=st.filter(s=>s.w==="ps").length,tm=st.filter(s=>s.w==="tm").length;
+ return `<button class="pc" data-ph="${i}"><div class="mono">PHASE ${i+1}</div><h3>${p.n}</h3><p><b>${st.length}</b> steps · <b>${p.sys.length}</b> sources or tools</p><p>${[ai?`<b>${ai}</b> by AI`:"",ps?`<b>${ps}</b> checkpoint`:"",tm?`<b>${tm}</b> by team`:""].filter(Boolean).join(" · ")}</p></button>`}).join("");
+$("ptabs").innerHTML=P.map((p,i)=>`<button role="tab" data-ph="${i}"><b>${i+1}</b>${p.n}</button>`).join("");
+
+function view(v){
+ document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
+ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+ if(location.hash.slice(1)!==v) history.replaceState(null,"","#"+v);
+}
+function phase(i){
+ ph=i;const p=P[i];
+ $("pnum").textContent="PHASE "+(i+1)+" OF "+P.length;$("pname").textContent=p.n;$("pwho").textContent=p.who;$("pdesc").textContent=p.d;
+ $("pchips").innerHTML=p.sys.map(s=>`<span class="chip">${esc(s)}</span>`).join("");
+ document.querySelectorAll("#ptabs button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.ph===i));
+ const st=S.filter(s=>s.p===i);
+ $("row").innerHTML=st.map((s,k)=>`<div class="sw"><button class="sb ${s.w}${s.i===cur?" sel":""}" data-s="${s.i}"><span class="mono">${s.id} · ${WHO[s.w]}</span><span>${esc(s.t)}</span></button>${k<st.length-1?'<div class="arr" aria-hidden="true"></div>':""}</div>`).join("");
+ $("pprev").disabled=i===0;$("pnext").disabled=i===P.length-1;
+}
+function open(i){
+ const s=S[i];cur=i;if(s.p!==ph||!$("v-flow").classList.contains("on")){view("flow");phase(s.p)}
+ document.querySelectorAll(".sb").forEach(b=>b.classList.toggle("sel",+b.dataset.s===i));
+ const prev=S[i-1],next=S[i+1];
+ $("deb").textContent=s.id+" · PHASE "+(s.p+1)+" · "+P[s.p].n.toUpperCase();
+ $("dt").textContent=s.t;
+ $("dp").innerHTML=`<span class="pill ${s.w}">${WHO[s.w]}</span><span class="pill">${s.w==="ps"?"Checkpoint":s.w==="tm"?"Unchanged":"Draft"}</span>`;
+ $("dbody").innerHTML=`<dl class="kv"><dt>Done by</dt><dd>${WHO[s.w]}${s.w==="ps"?": approves or sends back":""}</dd>
+ <dt>Uses</dt><dd>${s.uses.map(u=>`<span class="chip">${esc(u)}</span>`).join(" ")}</dd>
+ <dt>Takes in</dt><dd>${esc(s.takes)}${prev?` <span class="mono" style="font-size:12px">from ${prev.id}</span>`:""}</dd>
+ <dt>Hands on</dt><dd>${esc(s.gives)}${next?` <span class="mono" style="font-size:12px">to ${next.id}</span>`:""}</dd>
+ <dt>Phase</dt><dd>${s.p+1}. ${P[s.p].n}</dd></dl>
+ <div class="sec"><div class="mono">${s.w==="ps"?"WHAT THE PERSON DECIDES":"WHAT HAPPENS"}</div><ul>${s.does.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div>
+ ${s.ex?`<div class="sec"><div class="mono">IN TICKET SC-90415</div><div class="ex">${s.ex}</div></div>`:""}
+ ${s.link?`<div class="sec"><div class="mono">MORE</div><p style="margin:8px 0 0">${s.link}</p></div>`:""}
+ ${Q.filter(q=>q.s-1===i).length?`<div class="sec"><div class="mono">QUESTIONS SETTLED HERE</div><ul>${Q.filter(q=>q.s-1===i).map(q=>`<li>${esc(q.q)} <i>Recommended: ${esc(q.a)}</i></li>`).join("")}</ul></div>`:""}`;
+ $("dprev").disabled=!prev;$("dnext").disabled=!next;
+ if(!$("drawer").classList.contains("on")){lastFocus=document.activeElement;$("drawer").classList.add("on");$("scrim").classList.add("on");$("dx").focus()}
+ $("drawer").scrollTop=0;
+}
+function close(){cur=-1;$("drawer").classList.remove("on");$("scrim").classList.remove("on");document.querySelectorAll(".sb").forEach(b=>b.classList.remove("sel"));if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-v],[data-go],[data-ph],[data-s]");if(!t)return;
+ if(t.dataset.v)view(t.dataset.v);
+ else if(t.dataset.go)view(t.dataset.go);
+ else if(t.dataset.s!==undefined)open(+t.dataset.s);
+ else if(t.dataset.ph!==undefined){view("flow");phase(+t.dataset.ph)}
+});
+$("pprev").onclick=()=>phase(ph-1);$("pnext").onclick=()=>phase(ph+1);
+$("dprev").onclick=()=>open(cur-1);$("dnext").onclick=()=>open(cur+1);
+$("dx").onclick=close;$("scrim").onclick=close;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&cur>-1)close()});
+addEventListener("hashchange",()=>{const v=location.hash.slice(1);if($("v-"+v))view(v)});
+phase(0);
+const h=location.hash.slice(1);view($("v-"+h)?h:"summary");
+}
+</script>
+</body>
+</html>
